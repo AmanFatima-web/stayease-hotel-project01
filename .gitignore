@@ -6,3 +6,12 @@ __pycache__/
 *.pyc
 *.key
 *.pem
+
+# frontend aur docker
+node_modules/
+dist/
+docker/.env
+docker/certs/
+*.key
+*.pem
+*.bak
