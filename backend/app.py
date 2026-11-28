@@ -249,7 +249,7 @@ def login():
 @app.post("/api/v1/auth/logout")
 def logout():
     resp, status = ok(None, "Logged out")
-    resp.delete_cookie(COOKIE_NAME, path="/", httponly=True, secure=True, samesite="Lax")
+    resp.delete_cookie(COOKIE_NAME, path="/", httponly=True, secure=False, samesite="Lax")
     return resp, status
 
 
