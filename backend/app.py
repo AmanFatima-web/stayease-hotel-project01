@@ -242,14 +242,14 @@ def login():
         return fail("Invalid credentials", 401)
     resp, status = ok({"username": user.username, "role": user.role}, "Logged in")
     resp.set_cookie(COOKIE_NAME, make_token(user), max_age=JWT_MINUTES * 60,
-                    httponly=True, secure=False, samesite="Lax", path="/")
+                    httponly=True, secure=True, samesite="Lax", path="/")
     return resp, status
 
 
 @app.post("/api/v1/auth/logout")
 def logout():
     resp, status = ok(None, "Logged out")
-    resp.delete_cookie(COOKIE_NAME, path="/", httponly=True, secure=False, samesite="Lax")
+    resp.delete_cookie(COOKIE_NAME, path="/", httponly=True, secure=True, samesite="Lax")
     return resp, status
 
 
