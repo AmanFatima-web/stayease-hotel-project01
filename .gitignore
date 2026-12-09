@@ -15,3 +15,6 @@ docker/certs/
 *.key
 *.pem
 *.bak
+.env
+certs/
+dist/
